@@ -25,4 +25,4 @@ function renderSite(wedding) {
   });
 }
 
-renderSite(WEDDING);
+if (typeof WEDDING !== "undefined") renderSite(WEDDING);
