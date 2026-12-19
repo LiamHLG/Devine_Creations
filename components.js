@@ -37,7 +37,8 @@ const COMPONENTS = {
       const target = new Date(w.date).getTime();
       const grid = el.querySelector("[data-countdown]");
       const tick = () => {
-        const diff = Math.max(0, target - Date.now());
+        if (!grid.isConnected) return clearInterval(timer); // section was redrawn
+        const diff = Math.max(0, (target - Date.now()) || 0);
         const parts = {
           Days: Math.floor(diff / 864e5),
           Hours: Math.floor(diff / 36e5) % 24,
@@ -48,8 +49,8 @@ const COMPONENTS = {
           .map(([label, n]) => `<div><span>${n}</span><small>${label}</small></div>`)
           .join("");
       };
+      const timer = setInterval(tick, 1000);
       tick();
-      setInterval(tick, 1000);
     }
   },
 

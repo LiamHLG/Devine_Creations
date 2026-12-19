@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wedding Site Builder</title>
+  <link rel="stylesheet" href="editor.css">
+</head>
+<body>
+  <header class="topbar">
+    <strong>Wedding Site Builder</strong>
+    <div class="actions">
+      <div class="device-toggle">
+        <button type="button" data-device="desktop" class="active">Desktop</button>
+        <button type="button" data-device="mobile">Mobile</button>
+      </div>
+      <button type="button" id="copy-config">Copy config</button>
+      <button type="button" id="reset" class="danger">Start over</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="panel"></aside>
+    <section class="preview-area">
+      <iframe id="preview" src="preview.html" title="Site preview"></iframe>
+    </section>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="components.js"></script>
+  <script src="editor-schema.js"></script>
+  <script src="editor.js"></script>
+</body>
+</html>

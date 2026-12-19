@@ -1,0 +1,93 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0; height: 100vh; display: flex; flex-direction: column;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #222; background: #eef0f3;
+}
+button {
+  font: inherit; cursor: pointer; padding: .45rem .8rem;
+  border: 1px solid #cfd4da; border-radius: 6px; background: #fff; color: inherit;
+}
+button:hover:not(:disabled) { background: #f3f4f6; }
+button:disabled { opacity: .35; cursor: default; }
+.danger { color: #b42318; }
+
+/* Top bar */
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: .6rem 1rem; background: #fff; border-bottom: 1px solid #dde1e6;
+}
+.actions { display: flex; gap: .5rem; align-items: center; }
+.device-toggle { display: flex; }
+.device-toggle button { border-radius: 0; }
+.device-toggle button:first-child { border-radius: 6px 0 0 6px; }
+.device-toggle button:last-child { border-radius: 0 6px 6px 0; border-left: 0; }
+.device-toggle .active, .device-toggle .active:hover { background: #222; color: #fff; border-color: #222; }
+
+/* Layout */
+.layout { flex: 1; display: grid; grid-template-columns: 380px 1fr; min-height: 0; }
+#panel { overflow-y: auto; background: #fff; border-right: 1px solid #dde1e6; padding: .5rem 1.25rem 3rem; }
+#panel h2 { font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; color: #667; margin: 1.5rem 0 .75rem; }
+
+/* Fields */
+.field { display: grid; gap: .3rem; margin-bottom: .8rem; }
+.field label, .list-label { font-size: .85rem; font-weight: 600; }
+.field input, .field textarea, .add-section select {
+  width: 100%; font: inherit; padding: .5rem .6rem;
+  border: 1px solid #cfd4da; border-radius: 6px; background: #fff;
+}
+.field textarea { resize: vertical; }
+.field input:focus, .field textarea:focus { outline: 2px solid #6b8f71; border-color: transparent; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.hint { font-size: .8rem; color: #778; margin: 0 0 .75rem; }
+.field .hint { margin: 0; }
+
+/* Themes */
+.themes { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.theme-card {
+  position: relative; display: grid; gap: .4rem; padding: .6rem; cursor: pointer;
+  border: 2px solid #dde1e6; border-radius: 8px; font-size: .9rem;
+}
+.theme-card.selected { border-color: #222; }
+.theme-card input { position: absolute; opacity: 0; pointer-events: none; }
+.swatches { display: flex; gap: 4px; }
+.swatches i { width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(0,0,0,.1); }
+
+/* Section cards */
+.section-card { border: 1px solid #dde1e6; border-radius: 8px; margin-bottom: .5rem; }
+.section-card.open { border-color: #9aa1a9; }
+.section-head { display: flex; align-items: center; }
+.section-toggle { flex: 1; text-align: left; border: 0; background: none; font-weight: 600; padding: .7rem .8rem; }
+.section-toggle:hover:not(:disabled) { background: none; }
+.chevron { display: inline-block; width: 1em; color: #889; }
+.section-tools { display: flex; gap: .25rem; padding-right: .5rem; }
+.icon { padding: .2rem .5rem; }
+.section-body { padding: .75rem .8rem .5rem; border-top: 1px solid #eee; }
+
+/* Repeating items (schedule, FAQ) */
+.list-item { background: #f7f8fa; border-radius: 6px; padding: .6rem; margin: .4rem 0; }
+.list-item .field { margin-bottom: .5rem; }
+.link { border: 0; background: none; padding: 0; font-size: .8rem; }
+.link:hover:not(:disabled) { background: none; text-decoration: underline; }
+.small { font-size: .85rem; }
+.add-section { display: flex; gap: .5rem; margin-top: 1rem; }
+ 
+/* Preview */
+.preview-area { display: flex; justify-content: center; padding: 1rem; min-height: 0; }
+#preview {
+  width: 100%; height: 100%; border: 0; border-radius: 8px; background: #fff;
+  box-shadow: 0 2px 12px rgba(0,0,0,.08); transition: width .25s;
+}
+#preview.mobile { width: 390px; }
+
+.toast {
+  position: fixed; bottom: 1.25rem; left: 50%; transform: translateX(-50%);
+  background: #222; color: #fff; padding: .6rem 1rem; border-radius: 6px; font-size: .9rem;
+  opacity: 0; transition: opacity .2s; pointer-events: none;
+}
+.toast.show { opacity: 1; }
+
+@media (max-width: 800px) {
+  .layout { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+  #panel { border-right: 0; border-bottom: 1px solid #dde1e6; }
+}
